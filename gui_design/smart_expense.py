@@ -2,8 +2,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from PIL import Image
+import customtkinter as ctk     #advance version of tkinter 
 
-import customtkinter as ctk
 #code start
 m=ctk.CTk()
 m.title("Tryzz Expense Tracker")
@@ -98,6 +98,102 @@ label2 = ctk.CTkLabel(m,text="",image=icon)
 label2.pack(pady=10)
 
 
+# Cards Container
+cards_frame = ctk.CTkFrame(
+    main,
+    fg_color="transparent"
+)
+
+cards_frame.pack(fill="x", padx=20, pady=20)
+
+
+# Challenge Progress Card
+progress_card = ctk.CTkFrame(
+    cards_frame,
+    width=300,
+    height=150,
+    fg_color="white",
+    corner_radius=15
+)
+
+progress_card.pack(side="left", padx=10)
+progress_card.pack_propagate(False)
+
+
+ctk.CTkLabel(
+    progress_card,
+    text="CHALLENGE PROGRESS",
+    font=("Arial", 12, "bold"),
+    text_color="#193D2B"
+).pack(anchor="w", padx=15, pady=10)
+
+
+ctk.CTkLabel(
+    progress_card,
+    text="Day 12 / 30",
+    font=("Georgia", 25),
+    text_color="#193D2B"
+).pack(anchor="w", padx=15)
+
+ctk.CTkLabel(
+  progress_card,
+  text="You're doing amazing!",
+  font=("georgia",15),
+  text_color="#193D2B"
+).pack()
+
+icon3 = ctk.CTkImage(
+    light_image=Image.open("plant.jpg"),
+    size=()
+)
+ctk.CTkLabel(progress_card,text="",image=icon3).pack(pady=10)
+
+
+
+bar = ctk.CTkProgressBar(
+    progress_card,
+    width=250,
+    progress_color="#355C43"
+)
+
+bar.pack(padx=15, pady=15)
+bar.set(0.40)
+
+
+# Days Remaining Card
+days_card = ctk.CTkFrame(
+    cards_frame,
+    width=300,
+    height=150,
+    fg_color="white",
+    corner_radius=15
+)
+
+days_card.pack(side="left", padx=10)
+days_card.pack_propagate(False)
+
+
+ctk.CTkLabel(
+    days_card,
+    text="DAYS REMAINING",
+    font=("Arial", 12, "bold"),
+    text_color="#193D2B"
+).pack(anchor="w", padx=15, pady=10)
+
+
+ctk.CTkLabel(
+    days_card,
+    text="18",
+    font=("Georgia", 32, "bold"),
+    text_color="#193D2B"
+).pack(anchor="w", padx=15)
+
+
+ctk.CTkLabel(
+    days_card,
+    text="Keep going!",
+    text_color="gray"
+).pack(anchor="w", padx=15)
 
 
 m.mainloop()
