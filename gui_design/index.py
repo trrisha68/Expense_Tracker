@@ -409,3 +409,4 @@ ctk.CTkLabel(
 # ==================================
 
 m.mainloop()
+#Homepage dashboard is completed
